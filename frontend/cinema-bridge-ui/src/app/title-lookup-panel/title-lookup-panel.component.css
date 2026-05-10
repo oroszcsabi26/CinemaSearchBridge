@@ -1,0 +1,196 @@
+.lookup-shell {
+  min-height: 100vh;
+  padding: 48px 20px;
+  background:
+    radial-gradient(circle at top left, rgba(40, 82, 130, 0.18), transparent 32%),
+    linear-gradient(135deg, #f5f7fb 0%, #eef2f7 100%);
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172033;
+}
+
+.lookup-card {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 18px 45px rgba(16, 24, 40, 0.12);
+}
+
+.lookup-header {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4568a8;
+}
+
+.lookup-header h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+}
+
+.subtitle {
+  max-width: 620px;
+  margin: 12px 0 0;
+  color: #5f6b7a;
+  line-height: 1.5;
+}
+
+.lookup-form {
+  display: grid;
+  grid-template-columns: 1fr 180px auto;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-group label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2b3445;
+}
+
+.field-group input,
+.field-group select {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #cfd7e3;
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+  background: #ffffff;
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  border-color: #4568a8;
+  box-shadow: 0 0 0 3px rgba(69, 104, 168, 0.15);
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 12px;
+  background: #243b6b;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  background: #edf1f7;
+  color: #243b6b;
+}
+
+.error-message {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ffecec;
+  color: #9f1d1d;
+  font-weight: 600;
+}
+
+.status-message,
+.empty-state {
+  padding: 14px;
+  border-radius: 12px;
+  background: #f4f7fb;
+  color: #536172;
+}
+
+.result-section {
+  margin-top: 26px;
+}
+
+.result-section h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+
+.film-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px;
+  margin-bottom: 12px;
+  border: 1px solid #e3e8f0;
+  border-radius: 16px;
+  background: #fbfcfe;
+}
+
+.film-card h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+
+.year {
+  margin: 0;
+  color: #667085;
+}
+
+.director-block {
+  min-width: 240px;
+  text-align: right;
+}
+
+.director-block span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #7a8797;
+}
+
+.director-block p {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .lookup-card {
+    padding: 22px;
+  }
+
+  .lookup-form {
+    grid-template-columns: 1fr;
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+
+  .film-card {
+    flex-direction: column;
+  }
+
+  .director-block {
+    min-width: auto;
+    text-align: left;
+  }
+}

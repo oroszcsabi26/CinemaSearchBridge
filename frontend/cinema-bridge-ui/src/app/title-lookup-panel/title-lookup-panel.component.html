@@ -1,0 +1,77 @@
+<section class="lookup-shell">
+  <div class="lookup-card">
+    <header class="lookup-header">
+      <p class="eyebrow">CinemaBridge</p>
+      <h1>Movie information search</h1>
+      <p class="subtitle">
+        Search movie data from OMDb or TMDB through the unified backend API.
+      </p>
+    </header>
+
+    <form class="lookup-form" (ngSubmit)="search()">
+      <div class="field-group">
+        <label for="movieTitle">Movie title</label>
+        <input
+          id="movieTitle"
+          name="movieTitle"
+          type="text"
+          [(ngModel)]="searchTitle"
+          placeholder="Example: Avengers"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field-group source-field">
+        <label for="apiSource">Movie API</label>
+        <select
+          id="apiSource"
+          name="apiSource"
+          [(ngModel)]="selectedSource"
+        >
+          <option value="omdb">OMDb</option>
+          <option value="tmdb">TMDB</option>
+        </select>
+      </div>
+
+      <div class="button-row">
+        <button type="submit" [disabled]="isLoading">
+          {{ isLoading ? 'Searching...' : 'Search' }}
+        </button>
+
+        <button type="button" class="secondary-button" (click)="clear()">
+          Clear
+        </button>
+      </div>
+    </form>
+
+    <p *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </p>
+
+    <p *ngIf="isLoading" class="status-message">
+      Loading movie information...
+    </p>
+
+    <section *ngIf="!isLoading && hasSearched && films.length === 0 && !errorMessage" class="empty-state">
+      No movies were found for this search.
+    </section>
+
+    <section *ngIf="films.length > 0" class="result-section">
+      <h2>Results</h2>
+
+      <article *ngFor="let film of films" class="film-card">
+        <div>
+          <h3>{{ film.Title }}</h3>
+          <p class="year">{{ film.Year || 'Unknown year' }}</p>
+        </div>
+
+        <div class="director-block">
+          <span>Director</span>
+          <p>
+            {{ film.Director.length > 0 ? film.Director.join(', ') : 'Unknown director' }}
+          </p>
+        </div>
+      </article>
+    </section>
+  </div>
+</section>
